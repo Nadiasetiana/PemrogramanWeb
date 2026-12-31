@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Vibe Grid - FlipPlay</title>
+    <link rel="stylesheet" href="./output.css">
+    <script src="./vibe-grid.js" defer></script>
+</head>
+<body class="bg-slate-950 text-white">
+
+    <header class="bg-slate-900">
+        <nav class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="./index.html" class="text-2xl font-bold text-pink-400"> FlipPlay </a>
+            <a href="./index.html" class="text-emerald-200 hover:text-pink-300"> Home </a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="px-6 py-14">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-10">
+                    <p class="text-pink-400 font-bold mb-2"> FLIPPLAY DISCOVERY </p>
+                    <h1 class="text-4xl font-bold mb-4"> The Vibe Grid </h1>
+                    <p class="text-slate-300">
+                        Tonton sesuai dengan mood kamu </p>
+                </div>
+
+                <div class="max-w-2xl mx-auto mb-8">
+                    <input id="search-input" type="search" placeholder="Cari judul anime, manga, atau drama..."
+                        class="w-full p-3 rounded-lg bg-slate-900 border border-slate-700 focus:border-emerald-300">
+                </div>
+
+                <div class="text-center mb-8">
+                    <p class="font-bold mb-4">Explore Your Media</p>
+
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <button type="button" class="media-button bg-slate-800 px-4 py-3 rounded-lg" data-media="anime" aria-pressed="false">
+                            Anime</button>
+                        <button type="button" class="media-button bg-slate-800 px-4 py-3 rounded-lg" data-media="manga" aria-pressed="false">
+                            Manga</button>
+                        <button type="button" class="media-button bg-slate-800 px-4 py-3 rounded-lg" data-media="drama" aria-pressed="false">
+                            Drama</button>
+                    </div>
+                </div>
+
+                <div class="text-center mb-8">
+                    <p class="font-bold mb-4">Choose Your Aura</p>
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <button type="button" class="aura-button bg-pink-600 px-4 py-3 rounded-lg" data-aura="all" aria-pressed="true">
+                            All</button>
+                        <button type="button" class="aura-button bg-slate-800 px-4 py-3 rounded-lg" data-aura="energy" aria-pressed="false">
+                            High Energy</button>
+                        <button type="button" class="aura-button bg-slate-800 px-4 py-3 rounded-lg" data-aura="melancholy" aria-pressed="false">
+                            Melancholy</button>
+                        <button type="button" class="aura-button bg-slate-800 px-4 py-3 rounded-lg" data-aura="binge" aria-pressed="false">
+                            Binge Mode</button>
+                    </div>
+                </div>
+
+                <p id="loading-state" class="text-center py-8" role="status">
+                    Sedang mengambil data dari API...</p>
+
+                <div id="error-state" class="hidden text-center py-8" role="alert">
+                    <p id="error-message" class="text-pink-300 mb-4">
+                        Data gagal dimuat.</p>
+
+                    <button id="retry-button" type="button"
+                        class="bg-pink-600 px-4 py-3 rounded-lg hover:bg-pink-700">
+                        Coba Lagi</button>
+                </div>
+
+                <p id="results-count" class="text-emerald-200 text-sm mb-5"></p>
+                <div id="media-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" ></div>
+
+                <p id="empty-state" class="hidden text-center py-8 text-slate-300">
+                    Tidak ada media yang cocok. Coba kata kunci atau filter lain.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="text-center bg-slate-900 py-6 text-slate-400">
+        <p>© 2026 FlipPlay. Data media berasal dari API publik terkait.</p>
+        <p class="text-sm mt-2">Anime & Manga: AniList · Drama: TVmaze</p>
+    </footer>
+</body>
+</html>
