@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <title>FlipPlay — Jelajahi Hiburan</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/config.js"></script>
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">Flip<span>Play</span></a>
+    <nav>
+      <button class="nav-link" data-view="catalog">Katalog</button>
+      <button class="nav-link hidden" id="collectionNav" data-view="collection">Koleksi Saya</button>
+      <button class="nav-link hidden" id="creatorNav" data-view="creator">Creator Studio</button>
+    </nav>
+    <div class="account" id="accountArea">
+      <button class="btn btn-ghost" id="showLogin">Masuk</button>
+      <button class="btn btn-primary" id="showRegister">Daftar</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">YOUR ENTERTAINMENT SPACE</p>
+        <h1>Temukan cerita<br><span>favoritmu.</span></h1>
+        <p class="hero-copy">Jelajahi anime, drama, dan manga dalam satu tempat.</p>
+        <button class="btn btn-primary" data-view="catalog">Jelajahi katalog</button>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="hero-mark">FP</div></div>
+    </section>
+
+    <section id="authPanel" class="panel auth-panel hidden">
+      <div class="section-heading"><div><p class="eyebrow">AKUN FLIPPLAY</p><h2 id="authTitle">Masuk</h2></div><button class="icon-btn" id="closeAuth" aria-label="Tutup">×</button></div>
+      <form id="authForm" class="form-grid">
+        <label id="nameField" class="hidden">Nama<input name="name" autocomplete="name"></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" minlength="8" required></label>
+        <label id="confirmField" class="hidden">Konfirmasi password<input name="password_confirmation" type="password" minlength="8"></label>
+        <p class="form-error full" id="authError"></p>
+        <button class="btn btn-primary full" type="submit" id="authSubmit">Masuk</button>
+        <p class="muted full" id="authSwitch">Belum punya akun? <button type="button" class="text-btn" id="switchAuth">Daftar</button></p>
+      </form>
+    </section>
+
+    <section id="catalogView" class="view">
+      <div class="section-heading">
+        <div><p class="eyebrow">PILIHAN UNTUKMU</p><h2>Katalog FlipPlay</h2></div>
+        <div class="filters"><input id="searchInput" type="search" placeholder="Cari judul..."><select id="typeFilter"><option value="">Semua jenis</option><option value="anime">Anime</option><option value="drama">Drama</option><option value="manga">Manga</option></select></div>
+      </div>
+      <p class="notice" id="catalogMessage" role="status"></p>
+      <div id="catalogGrid" class="media-grid"></div>
+    </section>
+
+    <section id="collectionView" class="view hidden">
+      <div class="section-heading"><div><p class="eyebrow">SAVED FOR LATER</p><h2>Koleksi Saya</h2></div></div>
+      <div id="collectionGrid" class="media-grid"></div>
+    </section>
+
+    <section id="creatorView" class="view hidden">
+      <div class="section-heading"><div><p class="eyebrow">CONTENT MANAGEMENT</p><h2>Creator Studio</h2><p class="muted">Kelola konten FlipPlay milikmu.</p></div></div>
+      <div class="panel">
+        <h3 id="mediaFormTitle">Tambah konten</h3>
+        <form id="mediaForm" class="form-grid">
+          <input type="hidden" name="media_id">
+          <label>Judul<input name="title" required maxlength="255"></label>
+          <label>Jenis<select name="type" id="mediaType" required><option value="anime">Anime</option><option value="drama">Drama</option><option value="manga">Manga</option></select></label>
+          <label>Genre (pisahkan dengan koma)<input name="genres" placeholder="Action, Adventure" required></label>
+          <label>Score<input name="score" type="number" min="0" max="10" step="0.1"></label>
+          <label id="episodesField">Jumlah episode<input name="episodes" type="number" min="1"></label>
+          <label id="premieredField" class="hidden">Tahun tayang<input name="premiered" maxlength="100"></label>
+          <label id="chaptersField" class="hidden">Jumlah chapter<input name="chapters" type="number" min="1"></label>
+          <label class="full">Cover (JPG, PNG, WEBP maks. 2 MB)<input name="cover" type="file" accept="image/jpeg,image/png,image/webp"></label>
+          <p class="form-error full" id="mediaError"></p>
+          <div class="form-actions full"><button class="btn btn-primary" type="submit" id="saveMedia">Simpan konten</button><button class="btn btn-ghost hidden" type="button" id="cancelEdit">Batal edit</button></div>
+        </form>
+      </div>
+      <h3 class="subheading">Konten yang saya buat</h3>
+      <div id="creatorGrid" class="media-grid"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+  <div id="loading" class="loading hidden"><span class="spinner"></span><span id="loadingText">Memproses...</span></div>
+  <footer><span class="brand small">Flip<span>Play</span></span><span>Tempat menemukan hiburan favoritmu.</span></footer>
+</body>
+</html>
